@@ -148,6 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
             timeline: '2025 – Present',
             tags: ['Flutter', 'Firebase', 'Groq API', 'Cloudinary', 'Play Store'],
             description: 'VoX is a production-level, cross-platform mobile application published on Google Play. It was designed to resolve fragmentation in communication and activity logging across church communities, providing real-time data orchestration and generative reporting features.',
+            image: 'assets/vox-screenshot.jpg',
             bullets: [
                 'Successfully architected and built the application in Flutter, migrating legacy native Android code to a maintainable cross-platform codebase.',
                 'Integrated the Groq LLM API using prompt engineering to automatically parse unstructured, conversational speech/text into structured activity reports.',
@@ -218,6 +219,15 @@ document.addEventListener('DOMContentLoaded', () => {
             actionsHtml += `<a href="${data.secondaryLink}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>${data.secondaryLabel}</span></a>`;
         }
 
+        let imageHtml = '';
+        if (data.image) {
+            imageHtml = `
+                <div class="modal-project-image-wrapper">
+                    <img src="${data.image}" alt="${data.title}" class="modal-project-image">
+                </div>
+            `;
+        }
+
         modalContent.innerHTML = `
             <div class="modal-body">
                 <span class="badge-accent" style="margin-bottom:12px;">${data.category}</span>
@@ -231,6 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="project-tech-tags" style="margin-bottom: 24px;">
                     ${tagsHtml}
                 </div>
+
+                ${imageHtml}
 
                 <h4 class="modal-desc-heading">Overview</h4>
                 <p class="modal-project-desc">${data.description}</p>

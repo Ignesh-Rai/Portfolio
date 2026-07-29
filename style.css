@@ -1583,6 +1583,34 @@ h6 {
     padding: 40px;
 }
 
+.modal-project-image-wrapper {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 30px auto;
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-premium), 0 0 20px rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition-bounce);
+}
+
+.modal-project-image-wrapper:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+}
+
+.modal-project-image {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    display: block;
+}
+
 .modal-project-title {
     font-size: 2rem;
     margin-bottom: 8px;
